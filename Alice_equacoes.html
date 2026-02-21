@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alice e o Caminho das Equações (1º grau) — 8º ano</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#111a33;
+      --panel2:#0f1730;
+      --text:#e9efff;
+      --muted:#a9b6e6;
+      --good:#53ffa7;
+      --bad:#ff5a8a;
+      --gold:#ffd26a;
+      --line:rgba(255,255,255,.12);
+      --btn:#2a3f86;
+      --btn2:#1e2f67;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(145,92,255,.22), transparent 60%),
+        radial-gradient(1200px 800px at 80% 0%, rgba(83,255,167,.13), transparent 55%),
+        radial-gradient(1200px 800px at 60% 90%, rgba(255,210,106,.12), transparent 55%),
+        linear-gradient(180deg, #070a14, var(--bg));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .app{
+      width:min(980px, 100%);
+      background: linear-gradient(180deg, rgba(17,26,51,.92), rgba(12,18,35,.92));
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    header{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 18px;
+      background: linear-gradient(90deg, rgba(145,92,255,.22), rgba(83,255,167,.12));
+      border-bottom:1px solid var(--line);
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 45%),
+        linear-gradient(135deg, rgba(145,92,255,.75), rgba(42,63,134,.75));
+      border:1px solid rgba(255,255,255,.18);
+      display:grid; place-items:center;
+      font-size:20px;
+    }
+    h1{font-size:16px; margin:0; letter-spacing:.2px}
+    .sub{font-size:12px; color:var(--muted); margin-top:2px}
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+      text-align:right;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill{
+      padding:6px 10px;
+      background: rgba(0,0,0,.25);
+      border:1px solid var(--line);
+      border-radius:999px;
+      backdrop-filter: blur(6px);
+      display:flex; gap:8px; align-items:center;
+    }
+    .pill strong{color:var(--text); font-weight:650}
+    main{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:0;
+      min-height:560px;
+    }
+    @media (max-width: 860px){
+      main{grid-template-columns: 1fr; }
+    }
+    .left, .right{
+      padding:18px;
+    }
+    .left{
+      border-right:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.02), transparent 35%);
+    }
+    @media (max-width: 860px){
+      .left{border-right:none; border-bottom:1px solid var(--line);}
+    }
+    .card{
+      background: rgba(0,0,0,.22);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .spacer{height:12px}
+    .titleRow{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .lvlTitle{
+      font-size:14px; margin:0;
+    }
+    .story{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:13px;
+    }
+    .prompt{
+      margin:12px 0 0;
+      padding:12px;
+      background: rgba(15,23,48,.55);
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:14px;
+      line-height:1.45;
+      font-size:14px;
+    }
+    .equation{
+      margin-top:8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size:15px;
+      color: #eaf2ff;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      padding:10px 12px;
+      border-radius:12px;
+      overflow:auto;
+    }
+    .inputRow{
+      margin-top:12px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    input[type="text"]{
+      flex:1 1 220px;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+    }
+    input[type="text"]::placeholder{color:rgba(233,239,255,.45)}
+    button{
+      border:1px solid rgba(255,255,255,.16);
+      background: linear-gradient(180deg, var(--btn), var(--btn2));
+      color:var(--text);
+      border-radius:12px;
+      padding:11px 12px;
+      font-weight:650;
+      cursor:pointer;
+      transition: transform .08s ease, filter .08s ease;
+    }
+    button:hover{filter:brightness(1.05)}
+    button:active{transform: translateY(1px)}
+    button.secondary{
+      background: rgba(0,0,0,.22);
+    }
+    button.ghost{
+      background: transparent;
+      border:1px dashed rgba(255,255,255,.18);
+      color:var(--muted);
+      font-weight:600;
+    }
+    .msg{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color:var(--muted);
+      line-height:1.35;
+      font-size:13px;
+    }
+    .msg.good{border-color: rgba(83,255,167,.35); color: rgba(83,255,167,.95)}
+    .msg.bad{border-color: rgba(255,90,138,.35); color: rgba(255,90,138,.95)}
+    .hint{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,210,106,.25);
+      background: rgba(255,210,106,.08);
+      color: rgba(255,230,170,.98);
+      font-size:13px;
+      line-height:1.45;
+      white-space:pre-wrap;
+    }
+
+    /* Right panel */
+    .mapTitle{margin:0; font-size:13px; color:var(--muted)}
+    .progressWrap{margin-top:10px}
+    .bar{
+      height:10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(83,255,167,.95), rgba(145,92,255,.85));
+    }
+    .map{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap:10px;
+    }
+    .node{
+      aspect-ratio: 1 / 1;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      display:grid;
+      place-items:center;
+      position:relative;
+      padding:8px;
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .node strong{display:block; color:var(--text); font-size:12px}
+    .node.done{
+      border-color: rgba(83,255,167,.35);
+      background: rgba(83,255,167,.08);
+      color: rgba(83,255,167,.95);
+    }
+    .node.current{
+      border-color: rgba(255,210,106,.45);
+      background: rgba(255,210,106,.10);
+      color: rgba(255,230,170,.98);
+      box-shadow: 0 0 0 3px rgba(255,210,106,.10) inset;
+    }
+    .legend{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .dot{width:10px; height:10px; border-radius:999px; display:inline-block; margin-right:6px; vertical-align:middle}
+    .dot.done{background: rgba(83,255,167,.95)}
+    .dot.current{background: rgba(255,210,106,.95)}
+    .dot.lock{background: rgba(233,239,255,.25)}
+    .rules{
+      margin-top:14px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+    .footerRow{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .small{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.2);
+      color:var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Jogo de equações de 1º grau — Alice no País das Maravilhas">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">♠</div>
+        <div>
+          <h1>Alice e o Caminho das Equações</h1>
+          <div class="sub">Equações do 1º grau (com parênteses e denominadores) — 8.º ano (Portugal)</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="pill">Nível: <strong id="uiLevel">1</strong>/10</div>
+        <div class="pill">Pontos: <strong id="uiScore">0</strong></div>
+        <div class="pill">Melhor: <strong id="uiBest">—</strong></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="card" id="gameCard">
+          <div class="titleRow">
+            <div>
+              <p class="lvlTitle" id="lvlTitle">Bem-vindo(a)!</p>
+              <p class="story" id="lvlStory">
+                A Alice caiu num lugar estranho… Para encontrar o caminho de volta a casa, vai ter de resolver 10 desafios.
+                Cada resposta certa abre uma “porta” no labirinto!
+              </p>
+            </div>
+            <button class="secondary" id="btnRestart" title="Recomeçar">Recomeçar</button>
+          </div>
+
+          <div class="prompt" id="lvlPrompt">
+            <strong>Como jogar</strong><br/>
+            1) Lê o desafio.<br/>
+            2) Escreve o valor de <span class="kbd">x</span> no campo (aceita inteiros, decimais e frações tipo <span class="kbd">29/3</span>).<br/>
+            3) Carrega em <span class="kbd">Verificar</span> para avançar e ganhar pontos.<br/><br/>
+            <em>Dica:</em> Se pedires uma pista, ganhas menos pontos nesse nível.
+          </div>
+
+          <div class="equation" id="lvlEquation" style="display:none"></div>
+
+          <div class="inputRow">
+            <input id="answer" type="text" placeholder="Escreve a tua resposta para x (ex.: 11, 3.125, 29/3)"/>
+            <button id="btnCheck">Verificar ✓</button>
+            <button class="ghost" id="btnHint">Pista</button>
+          </div>
+
+          <div class="msg" id="msgBox" aria-live="polite" style="display:none"></div>
+          <div class="hint" id="hintBox" style="display:none"></div>
+
+          <div class="footerRow">
+            <div class="small">
+              Atalhos: <span class="kbd">Enter</span> verificar · <span class="kbd">Esc</span> esconder pista
+            </div>
+            <button id="btnNext" style="display:none">Continuar →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="card">
+          <p class="mapTitle"><strong>Mapa do País das Maravilhas</strong> — “Portas” (níveis)</p>
+
+          <div class="progressWrap">
+            <div class="bar" aria-label="Progresso">
+              <div id="uiBar"></div>
+            </div>
+            <div class="small" style="margin-top:8px;">
+              Progresso: <strong id="uiProgress">0%</strong>
+            </div>
+          </div>
+
+          <div class="map" id="map"></div>
+
+          <div class="legend">
+            <span><span class="dot done"></span>concluído</span>
+            <span><span class="dot current"></span>agora</span>
+            <span><span class="dot lock"></span>a seguir</span>
+          </div>
+
+          <div class="rules">
+            <strong>Regras de pontuação</strong><br/>
+            • Base por nível: <span class="kbd">100</span> pontos<br/>
+            • Cada tentativa errada: −<span class="kbd">10</span><br/>
+            • Pedir pista: −<span class="kbd">25</span> (apenas uma vez por nível)<br/>
+            • No fim, a Alice encontra o caminho para casa ✨
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // === Utilidades: aceitar inteiros, decimais e frações a/b ===
+    function parseNumber(str){
+      if(!str) return null;
+      let s = (""+str).trim().replace(",", "."); // vírgula decimal PT -> ponto
+      // remover espaços
+      s = s.replace(/\s+/g,"");
+      // fração
+      if(/^-?\d+\/-?\d+$/.test(s)){
+        const [a,b] = s.split("/").map(Number);
+        if(b === 0) return null;
+        return a / b;
+      }
+      // número normal
+      if(!/^-?\d+(\.\d+)?$/.test(s)) return null;
+      return Number(s);
+    }
+
+    function nearlyEqual(a,b,eps=1e-9){
+      return Math.abs(a-b) <= eps;
+    }
+
+    // === Níveis (10) ===
+    // Nota: Alguns são “problemas” (texto) que exigem montar a equação,
+    // mas o aluno responde com o valor de x (solução final).
+    const levels = [
+      {
+        title: "Porta 1 — O Coelho Branco está atrasado!",
+        story:
+`O Coelho Branco deixa cair um relógio com uma etiqueta: “Resolve para abrir a primeira porta!”.`,
+        prompt:
+"Resolve a equação e encontra x.",
+        equation: "3(x − 2) = 2x + 5",
+        expected: 11,
+        hint:
+`Expande o parêntesis:
+3(x − 2) = 3x − 6
+
+Fica: 3x − 6 = 2x + 5
+Passa os termos com x para o mesmo lado:
+3x − 2x = 5 + 6
+x = 11`
+      },
+      {
+        title: "Porta 2 — Chá com o Chapeleiro Maluco",
+        story:
+`O Chapeleiro Maluco bate na mesa: “Sem frações não há chá!”`,
+        prompt:
+"Resolve a equação com denominadores.",
+        equation: "(x + 4)/3 = (2x − 1)/5",
+        expected: 23,
+        hint:
+`Elimina denominadores (m.m.c. de 3 e 5 é 15) ou multiplica logo por 15.
+Multiplica por 15:
+5(x + 4) = 3(2x − 1)
+
+Expande:
+5x + 20 = 6x − 3
+20 + 3 = 6x − 5x
+x = 23`
+      },
+      {
+        title: "Porta 3 — O Gato de Cheshire sorri…",
+        story:
+`O Gato de Cheshire aparece e desaparece: “Se simplificares bem, encontras-me… e a saída também.”`,
+        prompt:
+"Resolve a equação (atenção aos parênteses).",
+        equation: "2(3x − 5) − (x + 1) = 4x + 7",
+        expected: 18,
+        hint:
+`Expande:
+2(3x − 5) = 6x − 10
+
+Então:
+(6x − 10) − (x + 1) = 4x + 7
+6x − 10 − x − 1 = 4x + 7
+5x − 11 = 4x + 7
+x = 18`
+      },
+      {
+        title: "Porta 4 — A Rainha de Copas exige precisão",
+        story:
+`“Cortem-lhe a… fração!” grita a Rainha. A Alice respira fundo e calcula com calma.`,
+        prompt:
+"Resolve a equação com duas frações.",
+        equation: "(2x − 3)/4 + (x + 2)/6 = 5/3",
+        expected: 25/8,
+        hint:
+`m.m.c.(4,6) = 12. Multiplica tudo por 12:
+3(2x − 3) + 2(x + 2) = 20
+
+Expande:
+(6x − 9) + (2x + 4) = 20
+8x − 5 = 20
+8x = 25
+x = 25/8 (ou 3,125)`
+      },
+      {
+        title: "Porta 5 — A Lagarta e o fumo em espiral",
+        story:
+`A Lagarta pergunta: “Quem és tu?” A Alice responde: “Sou quem resolve esta equação!”`,
+        prompt:
+"Resolve a equação (frações e parênteses).",
+        equation: "7 − (x − 3)/2 = (x + 5)/4",
+        expected: 29/3,
+        hint:
+`Multiplica tudo por 4:
+28 − 2(x − 3) = x + 5
+
+Expande:
+28 − 2x + 6 = x + 5
+34 − 2x = x + 5
+29 = 3x
+x = 29/3`
+      },
+      {
+        title: "Porta 6 — Problema do Chapeleiro (monta a equação!)",
+        story:
+`O Chapeleiro diz: “Se escreveres a equação certa, a porta abre sozinha.”`,
+        prompt:
+"Problema: O Chapeleiro tinha x chávenas. A Alice parte 3. Depois ele compra mais 5. No fim, ele fica com (2x − 1) chávenas. Qual é x?",
+        equation: "x − 3 + 5 = 2x − 1",
+        expected: 3,
+        hint:
+`Escreve a equação:
+x − 3 + 5 = 2x − 1
+Simplifica o lado esquerdo:
+x + 2 = 2x − 1
+Passa x:
+2 = x − 1
+x = 3`
+      },
+      {
+        title: "Porta 7 — Problema da Lagarta (denominadores)",
+        story:
+`A Lagarta oferece um cogumelo: “Metade encolhe, metade cresce… e as frações baralham!”`,
+        prompt:
+"Problema: A Lagarta tem 36 g de cogumelo. Dá à Alice x gramas e ao Coelho Branco metade do que deu à Alice. No fim, ficam 10 g. Qual é x?",
+        equation: "36 − x − (x/2) = 10",
+        expected: 52/3,
+        hint:
+`A equação é:
+36 − x − x/2 = 10
+
+Junta x e x/2:
+x + x/2 = (3/2)x
+
+Então:
+36 − (3/2)x = 10
+(3/2)x = 26
+x = 26 · (2/3) = 52/3 (≈ 17,333...)`
+      },
+      {
+        title: "Porta 8 — O Gato põe mais parênteses",
+        story:
+`O Gato de Cheshire deixa um bilhete: “Multiplica por um número que faça as frações desaparecer!”`,
+        prompt:
+"Resolve a equação.",
+        equation: "(3(2x − 1))/5 − (x − 4)/2 = 7",
+        expected: 8,
+        hint:
+`m.m.c.(5,2)=10. Multiplica tudo por 10:
+2·3(2x − 1) − 5(x − 4) = 70
+6(2x − 1) − 5(x − 4) = 70
+
+Expande:
+12x − 6 − 5x + 20 = 70
+7x + 14 = 70
+x = 8`
+      },
+      {
+        title: "Porta 9 — Problema da Rainha (dividir por 3)",
+        story:
+`A Rainha de Copas quer distribuir cartas: “Três prisioneiros, igualdade perfeita!”`,
+        prompt:
+"Problema: A Rainha tinha x cartas. Perde 7 cartas e depois divide o resto igualmente por 3 prisioneiros. Cada um recebe 5 cartas. Qual é x?",
+        equation: "(x − 7)/3 = 5",
+        expected: 22,
+        hint:
+`Se (x − 7)/3 = 5, multiplica por 3:
+x − 7 = 15
+x = 22`
+      },
+      {
+        title: "Porta 10 — A última porta para casa",
+        story:
+`A Alice vê a luz ao fundo. Só falta uma equação… e o caminho para casa aparece!`,
+        prompt:
+"Resolve a equação final (duas frações).",
+        equation: "(x − 2)/3 + 2(x + 1)/5 = 4",
+        expected: 58/17,
+        hint:
+`m.m.c.(3,5)=15. Multiplica tudo por 15:
+5(x − 2) + 6·(2x + 2) = 60
+
+Expande:
+5x − 10 + 12x + 12 = 60
+17x + 2 = 60
+17x = 58
+x = 58/17 (≈ 3,4117647)`
+      }
+    ];
+
+    // === Estado do jogo ===
+    const state = {
+      levelIndex: 0,
+      score: 0,
+      attemptsThisLevel: 0,
+      hintUsedThisLevel: false,
+      done: Array(levels.length).fill(false),
+      started: false
+    };
+
+    // === UI refs ===
+    const uiLevel = document.getElementById("uiLevel");
+    const uiScore = document.getElementById("uiScore");
+    const uiBest  = document.getElementById("uiBest");
+    const uiBar   = document.getElementById("uiBar");
+    const uiProgress = document.getElementById("uiProgress");
+
+    const mapEl = document.getElementById("map");
+
+    const lvlTitle = document.getElementById("lvlTitle");
+    const lvlStory = document.getElementById("lvlStory");
+    const lvlPrompt = document.getElementById("lvlPrompt");
+    const lvlEquation = document.getElementById("lvlEquation");
+
+    const answer = document.getElementById("answer");
+    const btnCheck = document.getElementById("btnCheck");
+    const btnHint = document.getElementById("btnHint");
+    const btnNext = document.getElementById("btnNext");
+    const btnRestart = document.getElementById("btnRestart");
+
+    const msgBox = document.getElementById("msgBox");
+    const hintBox = document.getElementById("hintBox");
+
+    // === Best score ===
+    function getBest(){
+      const v = localStorage.getItem("alice_equacoes_best");
+      return v ? Number(v) : null;
+    }
+    function setBest(v){
+      localStorage.setItem("alice_equacoes_best", String(v));
+    }
+
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+
+    // === Render mapa ===
+    function renderMap(){
+      mapEl.innerHTML = "";
+      for(let i=0;i<levels.length;i++){
+        const node = document.createElement("div");
+        node.className = "node";
+        if(state.done[i]) node.classList.add("done");
+        if(i === state.levelIndex && !state.done[i]) node.classList.add("current");
+
+        node.innerHTML = `<div><strong>${i+1}</strong><div style="opacity:.95;margin-top:2px">${shortName(i)}</div></div>`;
+        mapEl.appendChild(node);
+      }
+    }
+    function shortName(i){
+      const t = levels[i].title;
+      // Pequeno resumo do título para caber no mapa
+      return t.replace(/^Porta\s+\d+\s+—\s+/,"").slice(0,18) + (t.replace(/^Porta\s+\d+\s+—\s+/,"").length>18 ? "…" : "");
+    }
+
+    // === Render nível ===
+    function renderLevel(){
+      const lvl = levels[state.levelIndex];
+
+      uiLevel.textContent = String(state.levelIndex + 1);
+      uiScore.textContent = String(state.score);
+      const best = getBest();
+      uiBest.textContent = (best === null || Number.isNaN(best)) ? "—" : String(best);
+
+      lvlTitle.textContent = lvl.title;
+      lvlStory.textContent = lvl.story;
+      lvlPrompt.innerHTML = `<strong>Desafio</strong><br/>${escapeHtml(lvl.prompt)}`;
+
+      lvlEquation.style.display = "block";
+      lvlEquation.textContent = "Equação:  " + lvl.equation;
+
+      answer.value = "";
+      answer.focus();
+
+      state.attemptsThisLevel = 0;
+      state.hintUsedThisLevel = false;
+
+      msgBox.style.display = "none";
+      msgBox.className = "msg";
+      hintBox.style.display = "none";
+
+      btnNext.style.display = "none";
+      btnCheck.disabled = false;
+      btnHint.disabled = false;
+
+      updateProgress();
+      renderMap();
+    }
+
+    function updateProgress(){
+      const completed = state.done.filter(Boolean).length;
+      const pct = Math.round((completed / levels.length) * 100);
+      uiProgress.textContent = pct + "%";
+      uiBar.style.width = pct + "%";
+    }
+
+    function showMsg(text, kind){
+      msgBox.style.display = "block";
+      msgBox.textContent = text;
+      msgBox.className = "msg " + (kind || "");
+    }
+
+    function showHint(){
+      const lvl = levels[state.levelIndex];
+      hintBox.style.display = "block";
+      hintBox.textContent = lvl.hint;
+
+      if(!state.hintUsedThisLevel){
+        state.hintUsedThisLevel = true;
+        // penalização por pista (uma vez por nível)
+        state.score = Math.max(0, state.score - 25);
+        uiScore.textContent = String(state.score);
+        showMsg("Pista mostrada (−25 pontos neste nível).", "");
+      }
+    }
+
+    function basePointsForLevel(){
+      return 100;
+    }
+
+    function finishGame(){
+      state.done[state.levelIndex] = true;
+      updateProgress();
+      renderMap();
+
+      // Melhor pontuação
+      const best = getBest();
+      if(best === null || state.score > best){
+        setBest(state.score);
+      }
+
+      lvlTitle.textContent = "Fim — A Alice encontrou o caminho para casa! 🏠✨";
+      lvlStory.textContent =
+        "As portas alinharam-se, o labirinto desfez-se e a Alice voltou a casa. As equações perderam a magia… porque tu dominaste a matemática!";
+      lvlPrompt.innerHTML =
+        `<strong>Parabéns!</strong><br/>Pontuação final: <strong>${state.score}</strong> pontos.<br/>
+         Podes recomeçar para tentar bater o teu recorde.`;
+
+      lvlEquation.style.display = "none";
+
+      btnNext.style.display = "none";
+      btnCheck.disabled = true;
+      btnHint.disabled = true;
+      answer.value = "";
+      showMsg("Jogo concluído. Recomeça quando quiseres!", "good");
+    }
+
+    function checkAnswer(){
+      const lvl = levels[state.levelIndex];
+
+      const userVal = parseNumber(answer.value);
+      if(userVal === null){
+        showMsg("Não consegui ler a tua resposta. Usa um número (ex.: 11, 3.125) ou uma fração (ex.: 29/3).", "bad");
+        return;
+      }
+
+      state.attemptsThisLevel += 1;
+
+      const expectedVal = lvl.expected;
+      const ok = nearlyEqual(userVal, expectedVal, 1e-8);
+
+      if(ok){
+        // Pontos do nível: 100 - 10*(tentativas erradas)
+        // tentativas erradas = attemptsThisLevel - 1 (porque esta foi certa)
+        const wrong = Math.max(0, state.attemptsThisLevel - 1);
+        const gain = clamp(basePointsForLevel() - 10*wrong, 20, 100);
+
+        state.score += gain;
+        uiScore.textContent = String(state.score);
+
+        state.done[state.levelIndex] = true;
+
+        showMsg(`Certo! ✅ Ganhaste +${gain} pontos. A porta abriu…`, "good");
+
+        btnCheck.disabled = true;
+        btnHint.disabled = true;
+        btnNext.style.display = "inline-block";
+
+        updateProgress();
+        renderMap();
+
+        // Se foi o último nível, preparar fim
+        if(state.levelIndex === levels.length - 1){
+          btnNext.textContent = "Ver final →";
+        } else {
+          btnNext.textContent = "Continuar →";
+        }
+      } else {
+        // Penalização por tentativa errada
+        state.score = Math.max(0, state.score - 10);
+        uiScore.textContent = String(state.score);
+        showMsg("Ainda não. ❌ Tenta novamente (−10 pontos).", "bad");
+      }
+    }
+
+    function nextLevel(){
+      if(state.levelIndex === levels.length - 1){
+        finishGame();
+        return;
+      }
+      state.levelIndex += 1;
+      renderLevel();
+    }
+
+    function restartGame(){
+      state.levelIndex = 0;
+      state.score = 0;
+      state.attemptsThisLevel = 0;
+      state.hintUsedThisLevel = false;
+      state.done = Array(levels.length).fill(false);
+      state.started = true;
+
+      uiScore.textContent = "0";
+      renderLevel();
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    // === Eventos ===
+    btnCheck.addEventListener("click", () => {
+      if(!state.started) restartGame();
+      checkAnswer();
+    });
+
+    btnHint.addEventListener("click", () => {
+      if(!state.started) restartGame();
+      showHint();
+    });
+
+    btnNext.addEventListener("click", () => {
+      nextLevel();
+    });
+
+    btnRestart.addEventListener("click", () => {
+      restartGame();
+    });
+
+    answer.addEventListener("keydown", (e) => {
+      if(e.key === "Enter"){
+        e.preventDefault();
+        if(!state.started) restartGame();
+        checkAnswer();
+      }
+      if(e.key === "Escape"){
+        hintBox.style.display = "none";
+      }
+    });
+
+    // Inicialização (ecrã de “como jogar”)
+    (function init(){
+      const best = getBest();
+      uiBest.textContent = (best === null || Number.isNaN(best)) ? "—" : String(best);
+      renderMap();
+      updateProgress();
+
+      showMsg("Carrega em “Verificar” para começar o Nível 1.", "");
+    })();
+  </script>
+</body>
+</html>
